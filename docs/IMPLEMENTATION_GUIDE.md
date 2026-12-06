@@ -2,7 +2,7 @@
 
 *Your first look at what needs attention.*
 
-Status: Phases 0–5 are complete and owner-approved. Phase 6 prepared the reviewer documentation and verified the clean source copy. A1–A5 are confirmed. A6 remains pending and gates publication and deployment. See README.md for current behaviour and docs/DECISIONS.md for the executed checks. This guide preserves the historical plan and dataset evidence for local review.
+Status: Phases 0–6 and the Phase 7A audit are owner-approved. A1–A6 are resolved for the intended assignment submission. See README.md for current behaviour and docs/DECISIONS.md for executed checks and the scope of A6. This guide preserves the historical plan and dataset evidence.
 
 ## 1. Executive summary
 
@@ -626,13 +626,13 @@ No environment variables are required. No inline `VAR=value` syntax. Windows and
 
 **Fresh-clone verification:** with no `data/service-usage.json`, run `npm ci`, `npm test`, `npm run typecheck`, `npm run build`, `npm run dev`. Confirm the download happens once and a second run reuses the file. In a throwaway copy, alter the file and confirm refusal without overwrite.
 
-**Redistribution (A6, pending):** the raw file stays ignored by Git until permission is established.
+**Dataset handling (A6).** The original raw file stays ignored and untracked for the submission.
 
 ## 18. Publication and optional deployment
 
-**Publication (required by the brief).** Before the first push, review the hiring terms for permission to publish: raw data, derived figures, these dataset-specific documents (which quote rows and values), tests or README containing such values, and API responses. Permission is not currently established. If the terms are unclear, ask the hiring contact. Git history keeps removed files, so settle this before pushing, not after.
+**Publication (required by the brief).** The owner resolved A6 for this assignment submission. Use the existing public repository and its genuine history. The approved material includes source, acquisition details, reasonable derived findings, dataset-specific tests, screenshots and reviewed technical docs. Keep the original dataset ignored and untracked. Publication actions require explicit owner approval.
 
-**Deployment (optional, outside the 60 minutes).** One Node web service serving page and API from one origin. A host such as Render fits; check its current free tier and sleep behaviour (not verified). Build `npm ci && npm run build`, start `npm start` (which runs setup), Node 22. A live service exposes API responses derived from the data, so the same terms review applies. Deploy only with your approval.
+**Deployment (optional, outside the 60 minutes).** One Node web service serving page and API from one origin. A host such as Render fits; check its current free tier and sleep behaviour (not verified). Build `npm ci && npm run build`, start `npm start` (which runs setup), Node 22. The submission-specific A6 decision permits a live dashboard and its derived API responses. Deploy only with explicit owner approval.
 
 ## 19. Risks and limitations
 
@@ -646,7 +646,7 @@ No environment variables are required. No inline `VAR=value` syntax. Windows and
 | Eight chart lines are hard to read | Service filter; mute unflagged lines from Phase 4 |
 | Fresh clone needs network access to the hiring site | Clear error and manual steps |
 | Dataset host may be unreachable | Phase 1 verified the download and the manual fallback |
-| Publication permission not established (A6) | Review before first push or deployment |
+| Submission-specific permission (A6) | Keep raw data untracked and obtain action approval before pushing or deploying |
 | Date range is API-only unless the optional inputs are built | Say so in the README |
 | Field meanings inferred from names | Say so |
 | No time zone given | Treat dates as plain calendar labels |
@@ -694,7 +694,7 @@ Indicative, including your review. Live deployment and any optional extras are o
 - [ ] Data decisions documented
 - [ ] Tests, type check, build pass
 - [ ] No secrets or employer code; dataset not tracked
-- [ ] Hiring terms reviewed before publishing (A6)
+- [x] Hiring terms reviewed for the intended submission (A6)
 - [ ] Repository public
 - [ ] README matches implementation
 - [ ] Live URL works, if provided

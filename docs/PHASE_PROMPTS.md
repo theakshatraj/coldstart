@@ -1,6 +1,6 @@
 # ColdStart: Phase prompts for Codex
 
-Historical work prompts for local review. Phases 0–5 are complete and approved. Phase 6 documentation and clean-source verification are complete and await owner review. The current application is described in README.md, with executed checks recorded in docs/DECISIONS.md. Review and approve each phase before starting the next.
+Historical phase templates. Pending permissions and unimplemented features mentioned below reflect the point at which each prompt was written. Phases 0–6 and the Phase 7A audit are owner-approved. See README.md for current behaviour and docs/DECISIONS.md for executed checks and the submission-specific A6 resolution. Staging, committing, pushing and deployment require explicit owner approval.
 Place these documents in `docs/` and the dataset in `data/service-usage.json` before Phase 0.
 
 

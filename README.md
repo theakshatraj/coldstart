@@ -4,6 +4,10 @@
 
 An operations lead needs to know which services have changed and where to investigate first. ColdStart puts recent reliability signals, their baseline, and the underlying service metrics on one screen for a short morning review. It runs locally on historical daily usage data.
 
+## Dashboard preview
+
+![ColdStart desktop dashboard showing historical metrics, the search attention alert, and the service comparison chart and table](docs/images/dashboard.png)
+
 ## Quick start
 
 Use **Node.js 22.x, version 22.12.0 or newer within that major release**, and npm. The verified setup used Node 22.12.0 and npm 11.11.0. Check `node --version` and `npm --version` in the same terminal before installing. The repository enforces the Node range during installation.
@@ -27,6 +31,14 @@ npm start
 ```
 
 Express serves the built frontend and API together at `http://localhost:3001` by default. Set the `PORT` environment variable before `npm start` to use a different port.
+
+## Key findings
+
+In the historical assignment dataset, the **24–30 October 2026** reporting window was compared with the **17–23 October 2026** baseline.
+
+- **One of eight services required attention.** `search` was the only service that crossed both deterioration thresholds.
+- **Overall error rate** rose from **0.35% to 0.60%**, and **failed requests** increased from **34,393 to 62,655**.
+- For `search`, error rate rose from **0.84% to 2.70%** and typical daily p95 rose from **264 ms to 1,102 ms**. That was about **29,009 more failed requests** than expected at the baseline error rate.
 
 ## What the dashboard shows
 
@@ -58,10 +70,11 @@ tests/                   Synthetic and historical-data checks
 
 ## Data quality
 
-- Malformed rows, invalid dates and invalid request or error counts are quarantined. Exact duplicates are removed.
-- Service names are trimmed and lowercased. For conflicting records that map to the same service and date, the server keeps a unique row already using the canonical name and quarantines the rest. If no unique canonical row exists, it quarantines the conflict. Similar measurements can suggest a different service identity. They do not establish it, so ambiguous records are excluded instead of reassigned.
-- Records are sorted by date and service. Missing observations stay missing and appear as gaps in the chart. Null latency and negative or otherwise invalid cost remain unavailable without discarding valid request and error counts. A zero would represent a measurement and could distort the results.
-- The API reports raw and accepted counts, duplicates, quarantines, unavailable values and missing observations. The dashboard shows a summary. The original file stays ignored by Git.
+The dataset contains **241 raw records**, of which **239 were accepted**.
+
+- One exact duplicate was removed. The ambiguous `Payments-API` record was quarantined because a canonical `payments-api` record already existed for that day and the row's resemblance to `web-gateway` was insufficient to establish its identity.
+- The missing `web-gateway` service-day stays missing and appears as a chart gap. Null p95 and negative cost remain unavailable, while valid request and error counts are retained.
+- Accepted records are sorted chronologically, then by service. The API reports the cleaning decisions and the dashboard summarizes them. The original file stays ignored by Git.
 
 ## Metrics
 
@@ -106,9 +119,9 @@ The suite has **39 tests across four files**, covering hand-calculated synthetic
 
 ## Coding agent workflow
 
-Claude helped plan the project, profile the data and review the technical approach. ChatGPT reviewed the specification and proposed corrections. The developer directed the work, made decisions and approved each phase. Codex independently verified the data, implemented the app, wrote and ran tests, and performed browser QA and defect fixes.
+Claude helped plan the project and profile the data. ChatGPT reviewed the specification and suggested corrections. The developer directed the work and asked Codex to verify the data independently, implement the app and tests, and check the browser and production behaviour.
 
-The team kept the ambiguous record quarantined because its inferred identity was uncertain. During QA, the team also kept the existing bundle layout after finding that the default view needs both the chart and React DOM. Moving that code into another eagerly loaded file would leave the initial JavaScript cost in place.
+Reassigning the ambiguous record was rejected because its identity was uncertain. Bundle splitting was deferred because the dashboard needs both the chart and React DOM on the first view.
 
 ## Trade-offs and next improvement
 

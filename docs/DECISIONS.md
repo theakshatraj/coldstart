@@ -9,7 +9,7 @@
 | A3 | KPIs | Two core KPIs (error rate, failed requests); services needing attention added in Phase 4 | Swap one for cost | CONFIRMED (2026-12-05) |
 | A4 | Attention thresholds | Heuristic: 1.5× and +0.25 points, or 1.5× and +50 ms | More sensitive values (not tested) | CONFIRMED (2026-12-05) |
 | A5 | Default view | Latest 7 days against previous 7 | All 30 days: no equal-length preceding period | CONFIRMED (2026-12-05) |
-| A6 | Publishing dataset material | Raw dataset ignored by Git until permission is established. Before publication or deployment, review whether the hiring terms allow raw data, derived figures, dataset-specific documentation and API responses | Commit the file, only with permission | PENDING: does not block local development; blocks publication and deployment until reviewed |
+| A6 | Assignment submission material | Keep the original dataset ignored and untracked. The owner approved the source, acquisition URL and hash, reasonable derived figures, dataset-specific tests, screenshots, reviewed technical docs and a live dashboard/API for this submission. | Broader redistribution remains outside this approval. | RESOLVED for assignment submission (2026-12-07) |
 
 ## Planning decisions (approved with the plan)
 
@@ -58,7 +58,7 @@ Use `Invoke-ColdStartNpm run dev` for development or `Invoke-ColdStartNpm start`
 
 ## Verification record
 
-The owner approved Phases 0–5. This record contains assignment-derived observations and is for local review while A6 is pending.
+The owner approved Phases 0–6 and the Phase 7A read-only audit. The results below are recorded in phase order.
 
 - **Phase 0:** Codex verified the SHA-256, dataset shape, cleaning totals, default metrics, and backtest independently with temporary Python scripts. It recorded the rounded non-search error-ratio maximum and the insufficient latency signal on 12 October.
 - **Phase 1:** Verified Node 22.12.0 with npm 11.11.0, the locked install, real dataset download, verified-file reuse, altered-file refusal, manual fallback, direct and proxied health, and built production serving. The temporary Vitest command ran zero tests.
@@ -69,7 +69,9 @@ The owner approved Phases 0–5. This record contains assignment-derived observa
 
 - **Phase 6:** Verified a clean copy of the 33 proposed source files on Node 22.12.0 and npm 11.11.0. `npm ci` installed 235 packages and reported zero vulnerabilities. `npm test` downloaded and verified the initially absent data and passed all 39 tests. Typecheck and build passed. Development returned HTTP 200 for the frontend, client module and dashboard on both API paths. Production returned HTTP 200 for the frontend, compiled JavaScript and dashboard on port 3001. No Git clone of the final working-tree snapshot was performed.
 
-### Historical findings held for A6 review
+- **Phase 7B:** A literal clone of public `master` at `a667e6d2f6ce7e432fac8176aa4a085ee49d90f9` passed install, 39 tests, typecheck, build and both serving modes. The initially absent dataset was downloaded and matched the expected digest. The screenshot and submission documentation were pending local changes during that check.
+
+### Historical dataset findings
 
 The assignment file contained **241 raw and 239 accepted records**. The default comparison is **24–30 October 2026** versus **17–23 October 2026**. Overall error rate was **0.60% versus 0.35%**, and failed requests were **62,655 versus 34,393**. Only `search` crossed the default attention thresholds. Its error rate rose from **0.84% to 2.70%**, and its typical daily p95 rose from **264 to 1,102 ms**. The earlier error rate implies about **29,009 excess failures**. The service accounted for about **67.28% of recent failed requests**. These describe the historical assignment data.
 
@@ -77,9 +79,9 @@ The conflicting `Payments-API` row for 19 October resembled `web-gateway` and li
 
 ### Publication review
 
-The original hiring terms were unavailable in the repository and were not supplied for Phase 6. A6 remains pending. Review permission separately for application source and its setup URL/hash, the original dataset, derived figures and fixtures, screenshots, planning documents, and live API responses. Existing Git history contains planning documents and dataset-specific tests, so withholding files from a future change alone would not clear that history for publication.
+The owner reviewed the original assignment instructions and resolved A6 for the intended submission on 7 December 2026. Reviewed technical documentation may be included when it contains no private chat transcripts, credentials or unnecessary personal information. The approval permits derived results and a live dashboard/API for this submission, while the original dataset stays ignored and untracked. It does not establish an unrestricted dataset redistribution license.
 
-Keep this decision log, the implementation guide and phase prompts local while permission is pending. The README draft excludes screenshots and named data findings. The verified Phase 5 screenshots remain local. Dataset-specific assertions in `tests/normalize.test.ts`, `tests/metrics.test.ts` and `tests/insights.test.ts` need explicit review before those files or their history are published.
+Retain the existing repository and its genuine development history. Staging, committing, pushing and deployment each remain subject to explicit owner approval.
 
 ## Deliberately left out
 
