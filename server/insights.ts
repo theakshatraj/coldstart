@@ -14,7 +14,8 @@ function windowStats(rows: readonly UsageRecord[], period: Period) {
 function crosses(recent: number, baseline: number, floor: number) {
   const threshold = Math.max(baseline + floor, 1.5 * baseline);
   // Allow floating-point roundoff at inclusive boundaries, without rounding input metrics.
-  return recent >= threshold || threshold - recent <= Number.EPSILON * Math.max(Math.abs(recent), threshold) * 4;
+  if (!Number.isFinite(threshold)) return false;
+  return recent >= threshold || threshold - recent <= Number.EPSILON * Math.max(recent, threshold) * 4;
 }
 
 const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -22,8 +23,11 @@ const changeNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }
 
 function message(item: Omit<Attention, 'message'>, recent: Period, baseline: Period) {
   const period = ({ startDate, endDate }: Period) => shortDate.formatRange(new Date(startDate), new Date(endDate));
-  const change = (current: number, previous: number, unit: string) =>
-    `+${changeNumber.format(current - previous)} ${unit}${previous === 0 ? '' : `, ${(current / previous).toFixed(2)}× baseline`}`;
+  const change = (current: number, previous: number, unit: string) => {
+    const ratio = current / previous;
+    const multiplier = Number.isFinite(ratio) ? `, ${ratio.toFixed(2)}× baseline` : '';
+    return `+${changeNumber.format(current - previous)} ${unit}${multiplier}`;
+  };
   const signals: string[] = [];
   const { errorRatePct: recentRate, p95Ms: recentP95 } = item.recent;
   const { errorRatePct: baselineRate, p95Ms: baselineP95 } = item.baseline;

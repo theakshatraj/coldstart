@@ -16,6 +16,8 @@ export const formatCoverage = (totals: Totals) => `${formatCount(totals.observed
 
 export function formatChange(value: number, unit: 'pp' | '%') {
   const rounded = Math.abs(value).toFixed(unit === 'pp' ? 2 : 1);
-  const sign = Number(rounded) === 0 ? '' : value > 0 ? '+' : '−';
-  return unit === 'pp' ? `${sign}${rounded} pp` : `${sign}${rounded}%`;
+  const direction = Number(rounded) === 0 ? 'flat' : value > 0 ? 'up' : 'down';
+  const sign = direction === 'up' ? '+' : direction === 'down' ? '−' : '';
+  const suffix = unit === 'pp' ? ' pp' : '%';
+  return { direction, text: `${sign}${rounded}${suffix}` };
 }

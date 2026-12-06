@@ -20,6 +20,8 @@ function KpiCard({ id, title, icon: Icon, current, previous, previousLabel, chan
     return totals.errorRatePct === null ? 'Unavailable' : formatRate(totals.errorRatePct);
   }
 
+  const comparison = change === null ? null : formatChange(change, kind === 'rate' ? 'pp' : '%');
+
   return (
     <article className="panel kpi" aria-labelledby={id}>
       <div className="kpi-heading">
@@ -28,12 +30,12 @@ function KpiCard({ id, title, icon: Icon, current, previous, previousLabel, chan
       </div>
       <div className="kpi-reading">
         <strong>{value(current)}</strong>
-        {change !== null && (
-          <span className={`change ${change > 0 ? 'change-up' : change < 0 ? 'change-down' : 'change-flat'}`}
+        {comparison && (
+          <span className={`change change-${comparison.direction}`}
             title={kind === 'rate' ? 'Change in percentage points' : 'Relative change in failed requests'}>
-            {change > 0 && <ArrowUp size={13} aria-hidden="true" />}
-            {change < 0 && <ArrowDown size={13} aria-hidden="true" />}
-            {change === 0 ? 'No change' : <><span className="sr-only">{change > 0 ? 'Increase ' : 'Decrease '}</span>{formatChange(change, kind === 'rate' ? 'pp' : '%')}</>}
+            {comparison.direction === 'up' && <><ArrowUp size={13} aria-hidden="true" /><span className="sr-only">Increase </span></>}
+            {comparison.direction === 'down' && <><ArrowDown size={13} aria-hidden="true" /><span className="sr-only">Decrease </span></>}
+            {change === 0 ? 'No change' : comparison.text}
           </span>
         )}
       </div>

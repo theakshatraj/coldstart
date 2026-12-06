@@ -48,6 +48,7 @@ export function dashboard(
     const previous = previousPeriod ? totals(previousRows.filter((row) => row.service === service), days) : null;
     const latencies = rows.flatMap(({ p95Ms }) => p95Ms === null ? [] : [p95Ms]);
     const costs = rows.flatMap(({ costUsd }) => costUsd === null ? [] : [costUsd]);
+    const costUsd = costs.reduce((sum, cost) => sum + cost, 0);
     return {
       service,
       status: statuses.get(service) ?? 'insufficient',
@@ -55,7 +56,7 @@ export function dashboard(
       current,
       errorRateChangePts: rateChange(current, previous),
       typicalP95Ms: median(latencies),
-      costUsd: costs.length ? costs.reduce((sum, cost) => sum + cost, 0) : null,
+      costUsd: costs.length && Number.isFinite(costUsd) ? costUsd : null,
       costDays: costs.length,
     };
   });

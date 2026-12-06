@@ -51,6 +51,36 @@ Invoke-ColdStartNpm run build
 
 Use `Invoke-ColdStartNpm run dev` for development or `Invoke-ColdStartNpm start` after the build. Run either in the repository root.
 
+## Phase 5 QA decisions
+
+- Upgraded only Vitest from 3.2.7 to 5.1.2 as a direct dependency to clear the development-only audit findings. A clean install on Node 22.12.0 passed the suite and typecheck. The full npm audit reported zero findings after the upgrade.
+- Recharts and React DOM account for most of the initial JavaScript. The application renders the chart on the default dashboard, so splitting that code into another eagerly loaded file would not reduce first-render JavaScript by itself. The Vite chunk-size warning remains a non-blocking limitation.
+
+## Verification record
+
+The owner approved Phases 0–5. This record contains assignment-derived observations and is for local review while A6 is pending.
+
+- **Phase 0:** Codex verified the SHA-256, dataset shape, cleaning totals, default metrics, and backtest independently with temporary Python scripts. It recorded the rounded non-search error-ratio maximum and the insufficient latency signal on 12 October.
+- **Phase 1:** Verified Node 22.12.0 with npm 11.11.0, the locked install, real dataset download, verified-file reuse, altered-file refusal, manual fallback, direct and proxied health, and built production serving. The temporary Vitest command ran zero tests.
+- **Phase 2:** All 14 tests passed. Local HTTP checks verified the cleaned health count, dashboard metrics, series gaps, filtering, and invalid and empty requests.
+- **Phase 3:** All 14 tests passed. Chrome verified the core dashboard, filters, cancellation, chart gaps, loading, error and retry, responsive layouts, and production rendering.
+- **Phase 4:** All 34 tests passed. HTTP and Chrome checks verified the attention KPI, historical backtest, hidden flags, Inspect, chart emphasis and recovery after API restart.
+- **Phase 5:** All 39 tests passed on Vitest 5.1.2. Full and runtime-only npm audits returned zero findings. Chrome verified all service filters and widths from 320 to 1440 px. A clean temporary install downloaded the data and ran the suite. Both local serving modes passed on the refreshed checkout.
+
+- **Phase 6:** Verified a clean copy of the 33 proposed source files on Node 22.12.0 and npm 11.11.0. `npm ci` installed 235 packages and reported zero vulnerabilities. `npm test` downloaded and verified the initially absent data and passed all 39 tests. Typecheck and build passed. Development returned HTTP 200 for the frontend, client module and dashboard on both API paths. Production returned HTTP 200 for the frontend, compiled JavaScript and dashboard on port 3001. No Git clone of the final working-tree snapshot was performed.
+
+### Historical findings held for A6 review
+
+The assignment file contained **241 raw and 239 accepted records**. The default comparison is **24–30 October 2026** versus **17–23 October 2026**. Overall error rate was **0.60% versus 0.35%**, and failed requests were **62,655 versus 34,393**. Only `search` crossed the default attention thresholds. Its error rate rose from **0.84% to 2.70%**, and its typical daily p95 rose from **264 to 1,102 ms**. The earlier error rate implies about **29,009 excess failures**. The service accounted for about **67.28% of recent failed requests**. These describe the historical assignment data.
+
+The conflicting `Payments-API` row for 19 October resembled `web-gateway` and lined up with its missing observation. A canonical `payments-api` row already existed that day. The resemblance supports an inference, so the decision was to quarantine the ambiguous row and preserve the `web-gateway` gap.
+
+### Publication review
+
+The original hiring terms were unavailable in the repository and were not supplied for Phase 6. A6 remains pending. Review permission separately for application source and its setup URL/hash, the original dataset, derived figures and fixtures, screenshots, planning documents, and live API responses. Existing Git history contains planning documents and dataset-specific tests, so withholding files from a future change alone would not clear that history for publication.
+
+Keep this decision log, the implementation guide and phase prompts local while permission is pending. The README draft excludes screenshots and named data findings. The verified Phase 5 screenshots remain local. Dataset-specific assertions in `tests/normalize.test.ts`, `tests/metrics.test.ts` and `tests/insights.test.ts` need explicit review before those files or their history are published.
+
 ## Deliberately left out
 
 Authentication, database, routing, state library, uptime or SLO metrics (no such data), region filter (one region per service).
@@ -61,7 +91,7 @@ Authentication, database, routing, state library, uptime or SLO metrics (no such
 |---|---|---|
 | Claude | Initial planning, dataset profiling, technical document review, applying the approved revisions | None |
 | ChatGPT | Independent document review, proposed amendments, engineering recommendations | None |
-| Codex | Read-only Phase 0 verification of SHA-256, dataset structure, cleaning and identity, KPIs, and rule backtest using temporary Python scripts outside the repository. The owner approved the results. Phase 1 scaffolding and setup verification, including download, reuse, altered-file refusal, typecheck, build and local HTTP smoke checks. | Later application phases and application tests |
+| Codex | Independently verified the dataset, implemented the dashboard and API, added and ran tests, performed browser QA, fixed verified defects and prepared the reviewer documentation. See the verification record for phase results. | Publication and deployment |
 
 ## Codex suggestions changed or rejected
 

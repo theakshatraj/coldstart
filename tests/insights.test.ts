@@ -80,6 +80,18 @@ describe('attention thresholds and coverage', () => {
     expect(items[0]).toMatchObject({ service: 'slow', excessErrors: null, reasons: ['latency'] });
   });
 
+  it('does not flag an unchanged finite latency when its relative threshold overflows', () => {
+    const { items, statuses } = synthetic(fixture('alpha', { p95Ms: Number.MAX_VALUE }, { p95Ms: Number.MAX_VALUE }));
+    expect(statuses.get('alpha')).toBe('stable');
+    expect(items).toEqual([]);
+  });
+
+  it('keeps an absolute latency flag when the relative multiple is too large to display', () => {
+    const { items } = synthetic(fixture('alpha', { p95Ms: Number.MIN_VALUE }, { p95Ms: 100 }));
+    expect(items[0].reasons).toEqual(['latency']);
+    expect(items[0].message).not.toMatch(/Infinity|∞/);
+  });
+
   it('requires five observations in each window', () => {
     const rows = fixture('alpha', {}, { errors: 30, p95Ms: 180 });
     expect(synthetic(rows.slice(3)).statuses.get('alpha')).toBe('insufficient');

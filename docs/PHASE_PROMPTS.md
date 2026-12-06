@@ -1,6 +1,6 @@
 # ColdStart: Phase prompts for Codex
 
-Copy one block at a time. Review the report before sending the next.
+Historical work prompts for local review. Phases 0–5 are complete and approved. Phase 6 documentation and clean-source verification are complete and await owner review. The current application is described in README.md, with executed checks recorded in docs/DECISIONS.md. Review and approve each phase before starting the next.
 Place these documents in `docs/` and the dataset in `data/service-usage.json` before Phase 0.
 
 

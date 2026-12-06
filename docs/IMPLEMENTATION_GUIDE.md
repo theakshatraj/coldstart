@@ -2,7 +2,7 @@
 
 *Your first look at what needs attention.*
 
-Status: plan approved by the owner subject to the final corrections applied here. The owner approved Codex's independent Phase 0 verification of the local dataset, cleaning counts, KPIs and attention backtest. A1–A5 are confirmed. A6 is pending: it does not block local development and does block publication until reviewed.
+Status: Phases 0–5 are complete and owner-approved. Phase 6 prepared the reviewer documentation and verified the clean source copy. A1–A5 are confirmed. A6 remains pending and gates publication and deployment. See README.md for current behaviour and docs/DECISIONS.md for the executed checks. This guide preserves the historical plan and dataset evidence for local review.
 
 ## 1. Executive summary
 

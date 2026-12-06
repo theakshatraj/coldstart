@@ -17,6 +17,12 @@ function Status({ status }: { status: ServiceRow['status'] }) {
   return <span className={`service-status status-${status}`}><Icon size={13} aria-hidden="true" />{label}</span>;
 }
 
+function RateChange({ value }: { value: number | null }) {
+  if (value === null) return <td>{unavailable()}</td>;
+  const { text, direction } = formatChange(value, 'pp');
+  return <td className={direction === 'flat' ? undefined : `text-${direction}`}>{text}</td>;
+}
+
 export default function ServiceTable({ data }: { data: DashboardResponse }) {
   const attentionRank = new Map(data.attention.items.map(({ service }, index) => [service, index]));
   const rows = [...data.services].sort((left, right) =>
@@ -46,9 +52,7 @@ export default function ServiceTable({ data }: { data: DashboardResponse }) {
                 <td><Status status={status} /></td>
                 <td>{region}</td>
                 <td className="rate-cell">{current.errorRatePct === null ? unavailable() : formatRate(current.errorRatePct)}</td>
-                <td className={errorRateChangePts === null ? '' : errorRateChangePts > 0 ? 'text-up' : errorRateChangePts < 0 ? 'text-down' : ''}>
-                  {errorRateChangePts === null ? unavailable() : formatChange(errorRateChangePts, 'pp')}
-                </td>
+                <RateChange value={errorRateChangePts} />
                 <td>{typicalP95Ms === null ? unavailable() : formatLatency(typicalP95Ms)}</td>
                 <td>{current.observedDays ? formatCount(current.errors) : unavailable()}</td>
                 <td>{current.observedDays ? formatCount(current.requests) : unavailable()}</td>

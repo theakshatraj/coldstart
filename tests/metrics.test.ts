@@ -36,6 +36,12 @@ describe('dashboard metrics', () => {
     ]);
   });
 
+  it('keeps a cost total unavailable when finite observations cannot be summed into a finite value', () => {
+    const rows = sample.slice(0, 2).map((row) => ({ ...row, cost_usd: Number.MAX_VALUE }));
+    const result = compute(rows, '2024-02-27', '2024-02-28');
+    expect(result.services[0]).toMatchObject({ costUsd: null, costDays: 2 });
+  });
+
   it('returns null rate for zero requests and keeps measured zero cost', () => {
     const result = compute(sample, '2024-03-01', '2024-03-01', 'beta');
     expect(result.kpis.current).toEqual({ requests: 0, errors: 0, errorRatePct: null, observedDays: 1, expectedDays: 1 });
