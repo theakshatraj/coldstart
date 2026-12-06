@@ -12,7 +12,7 @@
     "prestart": "npm run setup:data",
     "pretest": "npm run setup:data",
     "dev": "concurrently -k \"tsx watch server/index.ts\" \"vite\"",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "vite build",
     "start": "tsx server/index.ts"

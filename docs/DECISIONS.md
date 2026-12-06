@@ -28,6 +28,29 @@
 | P11 | Attention UI and API fields appear only in Phase 4 | An unbuilt feature must not look like missing data |
 | P12 | Automatic deterioration detection is the first stretch feature; date inputs, search and refinements come last | Most useful addition within the time budget |
 
+## Local Node runtime
+
+Use Node 22.12+ within the 22.x line. The project enables npm engine validation through `.npmrc`. Phase 1 used Node 22.12.0 with npm 11.11.0 and verified the locked install, typecheck, build, dataset download and reuse, altered-file refusal, direct and proxied health, and built production serving. The Phase 1 Vitest command exited successfully with zero application tests.
+
+On Windows, if the installed `npm.cmd` selects a different Node version, reuse a compatible user-local Node executable and explicitly run the npm CLI with it. The following PowerShell example reuses an existing installation or obtains Node 22.12.0 in npm's user cache and alters PATH only for the current shell.
+
+```powershell
+$coldstartNode = (npm.cmd exec --yes --package=node@22.12.0 -- node -p process.execPath)
+if ($LASTEXITCODE -ne 0) { throw 'Could not resolve Node 22.12.0.' }
+$coldstartNpm = Join-Path (Split-Path -Parent (Get-Command npm.cmd).Source) 'node_modules/npm/bin/npm-cli.js'
+$env:Path = (Split-Path -Parent $coldstartNode) + ';' + $env:Path
+function Invoke-ColdStartNpm { & $coldstartNode $coldstartNpm @args }
+
+& $coldstartNode --version
+Invoke-ColdStartNpm --version
+Invoke-ColdStartNpm ci
+Invoke-ColdStartNpm test
+Invoke-ColdStartNpm run typecheck
+Invoke-ColdStartNpm run build
+```
+
+Use `Invoke-ColdStartNpm run dev` for development or `Invoke-ColdStartNpm start` after the build. Run either in the repository root.
+
 ## Deliberately left out
 
 Authentication, database, routing, state library, uptime or SLO metrics (no such data), region filter (one region per service).
