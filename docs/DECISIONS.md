@@ -71,6 +71,8 @@ The owner approved Phases 0–6 and the Phase 7A read-only audit. The results be
 
 - **Phase 7B:** A literal clone of public `master` at `a667e6d2f6ce7e432fac8176aa4a085ee49d90f9` passed install, 39 tests, typecheck, build and both serving modes. The initially absent dataset was downloaded and matched the expected digest. The screenshot and submission documentation were pending local changes during that check.
 
+- **Phase 7C complete (7 December 2026):** Published `39576388e161b77a2846afa431dcba4e1e796d7c` to public `master`. Verified the rendered README and screenshot without signing in. A literal clone of that revision passed install, all 39 tests, typecheck, build, and development and production checks. Its initially absent dataset downloaded and passed SHA-256 verification.
+
 ### Historical dataset findings
 
 The assignment file contained **241 raw and 239 accepted records**. The default comparison is **24–30 October 2026** versus **17–23 October 2026**. Overall error rate was **0.60% versus 0.35%**, and failed requests were **62,655 versus 34,393**. Only `search` crossed the default attention thresholds. Its error rate rose from **0.84% to 2.70%**, and its typical daily p95 rose from **264 to 1,102 ms**. The earlier error rate implies about **29,009 excess failures**. The service accounted for about **67.28% of recent failed requests**. These describe the historical assignment data.
@@ -83,6 +85,15 @@ The owner reviewed the original assignment instructions and resolved A6 for the 
 
 Retain the existing repository and its genuine development history. Staging, committing, pushing and deployment each remain subject to explicit owner approval.
 
+## Deployment record
+
+**Implementation and deployment are complete.** The owner deployed [ColdStart on Render](https://coldstart-048d.onrender.com/) as one Node.js web service. Express serves the compiled React frontend and REST API. Startup setup acquires the dataset when needed and verifies its SHA-256. The service requires no database or API credentials.
+
+- **Live verification (7 December 2026):** The root page, health endpoint, dashboard API, and `?service=search` request returned HTTP 200. Health reported **239 accepted records**. The default dashboard showed **1 of 8** services requiring attention, only `search` flagged, **0.60%** overall error rate, and **62,655** failed requests. Filtering to `search` returned **2.70%** and **42,156** failed requests.
+- **Browser verification:** Headless Chrome rendered the eight-service dashboard and verified the service dropdown, Inspect service and Reset. All observed dashboard API requests succeeded. No unexpected console errors were recorded.
+- **Hosting limitations:** The checked instance was responsive. On Render Free instances an idle service may need a cold start. Startup depends on access to the dataset host when a verified copy is absent.
+- **Assignment submission:** The owner will submit manually.
+
 ## Deliberately left out
 
 Authentication, database, routing, state library, uptime or SLO metrics (no such data), region filter (one region per service).
@@ -93,7 +104,7 @@ Authentication, database, routing, state library, uptime or SLO metrics (no such
 |---|---|---|
 | Claude | Initial planning, dataset profiling, technical document review, applying the approved revisions | None |
 | ChatGPT | Independent document review, proposed amendments, engineering recommendations | None |
-| Codex | Independently verified the dataset, implemented the dashboard and API, added and ran tests, performed browser QA, fixed verified defects and prepared the reviewer documentation. See the verification record for phase results. | Publication and deployment |
+| Codex | Independently verified the dataset, implemented the dashboard and API, added and ran tests, performed browser QA, fixed verified defects, published the approved repository changes and checked the owner's live deployment. See the verification and deployment records. | None |
 
 ## Codex suggestions changed or rejected
 

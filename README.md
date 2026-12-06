@@ -2,7 +2,9 @@
 
 *Your first look at what needs attention.*
 
-An operations lead needs to know which services have changed and where to investigate first. ColdStart puts recent reliability signals, their baseline, and the underlying service metrics on one screen for a short morning review. It runs locally on historical daily usage data.
+An operations lead needs to know which services have changed and where to investigate first. ColdStart puts recent reliability signals, their baseline, and the underlying service metrics on one screen for a short morning review. It is available as a hosted dashboard and also runs locally on the same historical daily usage data.
+
+**Live Demo:** [Open ColdStart](https://coldstart-048d.onrender.com/)
 
 ## Dashboard preview
 
@@ -31,6 +33,16 @@ npm start
 ```
 
 Express serves the built frontend and API together at `http://localhost:3001` by default. Set the `PORT` environment variable before `npm start` to use a different port.
+
+## Deployment
+
+ColdStart is hosted on Render as a single Node.js web service. Express serves the compiled React frontend and REST API. At startup, setup acquires the dataset if it is absent and verifies its SHA-256 before the server loads it. The service requires no database or API credentials.
+
+- [Live dashboard](https://coldstart-048d.onrender.com/)
+- [Public health endpoint](https://coldstart-048d.onrender.com/api/health)
+- [Public dashboard API](https://coldstart-048d.onrender.com/api/dashboard)
+
+On a [Render Free instance](https://render.com/docs/free#spinning-down-on-idle), the first request after idle time may take longer while the service starts.
 
 ## Key findings
 
@@ -115,7 +127,7 @@ npm run typecheck
 npm run build
 ```
 
-The suite has **39 tests across four files**, covering hand-calculated synthetic cases, historical-data expectations and formatting regressions. Phase 5 also checked all eight service filters, chart behaviour, responsive layouts, keyboard focus and recovery from an API restart in Chrome. Development and production HTTP smoke checks passed. The full and runtime-only npm audits reported zero findings after the targeted Vitest update.
+The suite has **39 tests across four files**, covering hand-calculated synthetic cases, historical-data expectations and formatting regressions. Phase 5 also checked all eight service filters, chart behaviour, responsive layouts, keyboard focus and recovery from an API restart in Chrome. Development and production HTTP smoke checks passed. The full and runtime-only npm audits reported zero findings after the targeted Vitest update. Post-deployment checks verified the live dashboard, health and dashboard API responses, and the `search` filter. Live Chrome checks passed for service selection, Inspect service and Reset, with no unexpected console errors or failed API requests.
 
 ## Coding agent workflow
 
